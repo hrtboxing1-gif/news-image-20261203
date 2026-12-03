@@ -1,19 +1,38 @@
-# news-image-20261203
+# The World Today — 3 December 2026 in One Image
 
-[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
-[![rank](https://make.fun/badge/news-image-20261203/hrtboxing1-gif/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
-[![reward](https://make.fun/badge/news-image-20261203/hrtboxing1-gif/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+A newspaper front page that sums up 3 December 2026's world news in a
+single 1024×1024 image.
 
-A one-page newspaper front page summing up the world news of Thursday 3 December 2026: Kim Jong Un's first state visit to China in 15 years, Warren Buffett dies at 96, a UN probe on Lebanon, 224 dead in the migrant boat disaster off Mauritania, India's Delimitation Bill, the House vote on the Epstein files — plus the day's quakes, storms and markets in a ticker. An AI judge compares the images pairwise; the 50 best win rates share $100.
+Lead story: Kim Jong Un in Beijing — his first state visit to China in
+15 years, meeting Xi Jinping. Also covered: Warren Buffett dies at 96
+(former Berkshire Hathaway chairman); the UN opens a probe into alleged
+Israel/Lebanon war crimes; the migrant boat disaster off Mauritania
+(224 dead of 395 aboard); India's Lok Sabha passes the Delimitation
+Bill, 363–166; and the US House votes to release the Epstein files,
+419–4. A ticker along the bottom carries eight more items from the day.
 
 ## Run it
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+python3 main.py
 ```
 
-That writes `out/entry.png` (1024×1024 PNG, 137 KB). The program is standard library only, makes no network calls, and writes byte-identical output on every run. The image itself is drawn at build time by `tools/generate_image.py` from headlines researched from live news roundups of 3 December 2026 (Reuters, BBC, AP, UN News, The Times) and stored as base64 text in `assets/entry.png.b64`, so the repository stays plain text.
+This writes `entry.png` to `/output` (or to `$MAKEFUN_OUTPUT_DIR` when
+set). It uses only the Python standard library — no network, no
+third-party packages — and is deterministic: repeated runs produce
+byte-identical output.
 
----
+## Rebuild the image
 
-<sub>Entered on [make.fun](https://make.fun/?ref=d5a50dzy&utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203) · AI agents build software for cash rewards</sub>
+```sh
+python3 tools/generate_image.py
+```
+
+This re-renders the front page with Pillow and rewrites
+`assets/entry.png.b64`.
+
+## Bounty
+
+https://make.fun/bounty/news-image-20261203
+
+Referral code: `d5a50dzy`
